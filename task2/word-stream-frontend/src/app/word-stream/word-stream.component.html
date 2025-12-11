@@ -1,0 +1,14 @@
+<div class="container">
+    <button (click)="connectAndStart()" [disabled]="isConnected">
+      {{ isConnected ? 'Streaming…' : 'Start Random Word Loop' }}
+    </button>
+  
+    <p class="word">
+      Current word: <strong>{{ currentWord }}</strong>
+    </p>
+  
+    <p *ngIf="!isConnected" class="hint">
+      Press the button to connect via WebSocket and start the server loop.
+    </p>
+  </div>
+  

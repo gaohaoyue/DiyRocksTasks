@@ -1,0 +1,40 @@
+<div class="posts-container">
+    <div *ngIf="loadingPosts" class="loading">Loading posts…</div>
+  
+    <article *ngFor="let post of posts" class="post-card">
+      <header class="post-header">
+        <h2>{{ post.title }}</h2>
+        <small>Post #{{ post.id }} • User {{ post.userId }}</small>
+      </header>
+  
+      <p class="post-body">
+        {{ post.body }}
+      </p>
+  
+      <button (click)="loadComments(post.id)">
+        {{ commentsByPostId.has(post.id) ? 'Show comments' : 'Load comments' }}
+      </button>
+  
+      <p *ngIf="loadingCommentsFor === post.id" class="loading">
+        Loading comments…
+      </p>
+  
+      <ul *ngIf="commentsByPostId.get(post.id) as comments" class="comments-list">
+        <li *ngFor="let comment of comments">
+          <strong>{{ comment.name }}</strong> ({{ comment.email }})<br />
+          {{ comment.body }}
+        </li>
+      </ul>
+    </article>
+  
+    <footer class="pagination">
+      <button (click)="goToPreviousPage()" [disabled]="currentPage === 1">
+        Previous
+      </button>
+      <span>Page {{ currentPage }}</span>
+      <button (click)="goToNextPage()">
+        Next
+      </button>
+    </footer>
+  </div>
+  
